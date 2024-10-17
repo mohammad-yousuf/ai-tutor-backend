@@ -1,0 +1,14 @@
+default:
+  database:
+    hostname: "ai-tutor-postgres.postgres.database.azure.com"
+    user: "aitutor"
+    password: "K0mpl3xPa$$w0rd"
+    port: 5432
+    db: "postgres"
+
+  llm:
+    base_url: "https://api.openai.com/v1"
+    model: "gpt-4o"
+    api_key: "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"
+
+  test_lesson_id: "1ad96a4a-74d0-4090-8e71-02dcafd0fa5a"
