@@ -2,3 +2,4 @@ poetry
 invoke==2.2.0
 crewai[tools]
 fastapi[standard]
+pymupdf
