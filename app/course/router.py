@@ -3,10 +3,11 @@ from fastapi.responses import FileResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.services import TextToSpeechService
-from app.course.models import LessonInput
+from app.course.models import LessonInput, LessonType
 from app.course.schema import Lesson
 from app.db import get_session
 from app.settings import get_settings
+from sqlalchemy.future import select
 
 router = APIRouter()
 
@@ -19,3 +20,25 @@ async def create_lecture_audio(input: LessonInput = Depends(), session: AsyncSes
     print(f"Converting text to audio: {text}")
     audio_file_path = TextToSpeechService(settings).convert_to_audio(text)
     return FileResponse(path=audio_file_path, media_type="audio/mpeg", filename="slide_audio.mp3")
+
+
+
+
+@router.get("/youtube-lessons")
+async def get_youtube_lessons(session: AsyncSession = Depends(get_session)):
+    # Create a select statement for lessons of type "YOUTUBE"
+    stmt = select(Lesson).where(Lesson.type == LessonType.YOUTUBE.value)
+    
+    # Execute the select statement asynchronously
+    result = await session.execute(stmt)
+    
+    # Extract the lessons from the result
+    youtube_lessons = result.scalars().all()
+    
+    # Extract and return the lesson IDs
+    lesson_ids = [lesson.id for lesson in youtube_lessons]
+    
+    return {"lesson_ids": lesson_ids}
+
+
+

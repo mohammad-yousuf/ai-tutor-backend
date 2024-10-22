@@ -6,134 +6,21 @@ TIME_RANGE = 30
 
 class YoutubeTranscriptService:
     def get_transcript(self, video_url: str, time: int | None = None) -> str:
-        # Hardcoded transcript data
-        hardcoded_transcript = [
-            {'text': '[MUSIC PLAYING]', 'start': 0.0, 'duration': 3.952},
-            {'text': 'SPEAKER: Well, hello, one and all, and\nwelcome to our short on while loops.', 'start': 5.44, 'duration': 4.1},
-            {'text': 'Now life is full of surprises.', 'start': 9.54, 'duration': 1.49},
-            {'text': 'And one surprise for me recently was\ntaking care of this particular plant', 'start': 11.03, 'duration': 3.5},
-            {'text': 'here.', 'start': 14.53, 'duration': 0.82},
-            {'text': 'Now, it turns out, this plant is pretty\npicky about the kind of water it gets,', 'start': 15.35, 'duration': 3.6},
-            {'text': 'and when it gets watered.', 'start': 18.95, 'duration': 2.48},
-            {'text': "I'm supposed to water this plant when\nthe soil is dry, but not too dry.", 'start': 21.43, 'duration': 5.29},
-            {'text': 'And so I check every day, what the\nmoisture level is before I actually', 'start': 26.72, 'duration': 3.74},
-            {'text': 'know, should I water this plant or not?', 'start': 30.46, 'duration': 3.22},
-            {'text': "So I thought I'd maybe write\na program to remind myself", 'start': 33.68, 'duration': 3.5},
-            {'text': 'when to water this plant,\ndepending on how dry the soil is.', 'start': 37.18, 'duration': 4.15},
-            {'text': "And one thing I've learned\nis that you can actually", 'start': 41.33, 'duration': 2.24},
-            {'text': 'measure the moisture content\nof soil in percent water out', 'start': 43.57, 'duration': 4.95},
-            {'text': 'of all the entire soil you might have.', 'start': 48.52, 'duration': 2.68},
-            {'text': 'And soil is considered dry, supposedly,\nwhen it reaches a moisture level of 20%', 'start': 51.2, 'duration': 6.32},
-            {'text': 'or a little bit less.', 'start': 57.52, 'duration': 1.93},
-            {'text': 'So ideally here, I could write a program\nto maybe check for me once a day,', 'start': 59.45, 'duration': 5.05},
-            {'text': "let's just say, what the moisture\ncontent of this plant's soil is.", 'start': 64.5, 'duration': 3.92},
-            {'text': "And if it's 20 or less,\ngo ahead and alert me", 'start': 68.42, 'duration': 3.48},
-            {'text': 'that I should be watering\nthis particular plant.', 'start': 71.9, 'duration': 5.31},
-            {'text': 'So here, I have a\nprogram called water.pi.', 'start': 77.21, 'duration': 4.23},
-            {'text': 'And this program actually\nuses a function called Sample', 'start': 81.44, 'duration': 4.02},
-            {'text': "that I've written elsewhere, but I'm\ngoing to just import it and use it", 'start': 85.46, 'duration': 3.42},
-            {'text': 'in this program.', 'start': 88.88, 'duration': 1.03},
-            {'text': "No need to worry about how\nthat's implemented in this case.", 'start': 89.91, 'duration': 2.72},
-            {'text': 'The purpose of Sample is\nreally, to just sample', 'start': 92.63, 'duration': 2.25},
-            {'text': 'my soil, hypothetically in this case,\nand maybe return to me, the percent', 'start': 94.88, 'duration': 5.34},
-            {'text': 'moisture that it has sampled from\nthe soil on this particular day.', 'start': 100.22, 'duration': 4.26},
-            {'text': "So I program in main here is as\nfollows, I'm going to sample my soil,", 'start': 104.48, 'duration': 4.59},
-            {'text': 'store the result in moisture, and\nthen print out the current moisture', 'start': 109.07, 'duration': 4.23},
-            {'text': 'percentage, or the water content\nat least of this particular soil', 'start': 113.3, 'duration': 3.48},
-            {'text': 'on this particular day.', 'start': 116.78, 'duration': 1.86},
-            {'text': 'So go ahead and run Python of water.pi.', 'start': 118.64, 'duration': 3.52},
-            {'text': 'And what do we see?', 'start': 122.16, 'duration': 1.02},
-            {'text': 'Well today, the moisture is 28%,\nso not quite dry enough to water.', 'start': 123.18, 'duration': 5.48},
-            {'text': 'But what should I do now?', 'start': 128.66, 'duration': 2.56},
-            {'text': 'This program only checks once for me.', 'start': 131.22, 'duration': 2.13},
-            {'text': "I'd love for it to maybe keep\nchecking, keep checking, keep", 'start': 133.35, 'duration': 3.86},
-            {'text': 'checking while the soil is still wet.', 'start': 137.21, 'duration': 4.21},
-            {'text': "And I'd love for it to\nstop when the soil is dry", 'start': 141.42, 'duration': 3.65},
-            {'text': "and alert me that it's time to\nwater this particular plant.", 'start': 145.07, 'duration': 3.87},
-            {'text': 'So notice how I said there,\nI wanted to do something', 'start': 148.94, 'duration': 3.16},
-            {'text': 'while some condition is true.', 'start': 152.1, 'duration': 1.94},
-            {'text': 'I want to keep checking the soil,\nsampling while the soil is wet.', 'start': 154.04, 'duration': 5.2},
-            {'text': "So I could use, let's say, a while loop.", 'start': 159.24, 'duration': 2.81},
-            {'text': "A while loop is great when I'm not quite\nsure how many times I want to loop,", 'start': 162.05, 'duration': 4.26},
-            {'text': 'but I do want to loop while\nsome condition is true.', 'start': 166.31, 'duration': 4.35},
-            {'text': "Why don't I go ahead\nhere and maybe update", 'start': 170.66, 'duration': 2.16},
-            {'text': 'this program to be a little\nmore dynamic and keep', 'start': 172.82, 'duration': 3.75},
-            {'text': 'looping while some condition is true.', 'start': 176.57, 'duration': 2.66},
-            {'text': "I'll say maybe while the moisture\ncontent, moisture in this case,", 'start': 179.23, 'duration': 4.81},
-            {'text': 'is greater than 20.', 'start': 184.04, 'duration': 2.16},
-            {'text': 'That is, the soil is still wet,\nI want to do the following.', 'start': 186.2, 'duration': 4.27},
-            {'text': 'I want to sample again.', 'start': 190.47, 'duration': 2.55},
-            {'text': "Maybe it's another day,\nI'll sample the soil again,", 'start': 193.02, 'duration': 2.69},
-            {'text': "and I'll then report on the\nactual moisture content, the water", 'start': 195.71, 'duration': 4.11},
-            {'text': 'content of this soil here.', 'start': 199.82, 'duration': 2.85},
-            {'text': "So now, what we've done\nis updated our program.", 'start': 202.67, 'duration': 3.33},
-            {'text': 'And from top to bottom,\nit reads like this.', 'start': 206.0, 'duration': 1.83},
-            {'text': "I'll first sample the soil, perhaps,\nimmediately after I water it, let's say.", 'start': 207.83, 'duration': 4.17},
-            {'text': "I'll start running this program.", 'start': 212.0, 'duration': 1.75},
-            {'text': 'It will then report to me\nthe moisture in that soil.', 'start': 213.75, 'duration': 2.78},
-            {'text': "And I'll then, let's say while\nthe moisture is greater than 20,", 'start': 216.53, 'duration': 3.78},
-            {'text': 'while the soil is still\nwet, I will sample,', 'start': 220.31, 'duration': 2.77},
-            {'text': "let's say, once per day, the\nmoisture, and then report to myself", 'start': 223.08, 'duration': 4.85},
-            {'text': 'the moisture content\nas it currently stands.', 'start': 227.93, 'duration': 2.49},
-            {'text': 'Now this while loop, the code\nis indented inside of it, again,', 'start': 230.42, 'duration': 4.23},
-            {'text': 'will keep running while this\nBoolean expression is true.', 'start': 234.65, 'duration': 3.82},
-            {'text': "But once it's no longer true, we'll\nactually exit out of this loop,", 'start': 238.47, 'duration': 3.86},
-            {'text': 'and in this case, end our program.', 'start': 242.33, 'duration': 2.47},
-            {'text': "But before we do, maybe I'll do this.", 'start': 244.8, 'duration': 2.22},
-            {'text': "I'll say, time to water.", 'start': 247.02, 'duration': 2.15},
-            {'text': "Because I know that if moisture is not\ngreater than 20, well, it's equal to 20,", 'start': 249.17, 'duration': 4.47},
-            {'text': 'or less.', 'start': 253.64, 'duration': 0.637},
-            {'text': "So I'll go ahead and\nsay it's time to water.", 'start': 254.277, 'duration': 1.833},
-            {'text': 'Your soil is getting too dry.', 'start': 256.11, 'duration': 3.65},
-            {'text': "So why don't I go ahead and\nmaybe try this program now.", 'start': 259.76, 'duration': 4.17},
-            {'text': "I'll run Python of\nwater.pi, and I'll see", 'start': 263.93, 'duration': 3.78},
-            {'text': 'that we could maybe, just\nfor the sake of the magic', 'start': 267.71, 'duration': 2.52},
-            {'text': 'here, assume this happens once a day.', 'start': 270.23, 'duration': 1.69},
-            {'text': 'So the first day, 34% moisture.', 'start': 271.92, 'duration': 2.91},
-            {'text': 'Next day, 31%, then 27, 23, 22, and 18.', 'start': 274.83, 'duration': 6.12},
-            {'text': 'Now 18 is definitely\nnot greater than 20.', 'start': 280.95, 'duration': 3.66},
-            {'text': 'So we would then exit our\nloop and say, time to water.', 'start': 284.61, 'duration': 3.24},
-            {'text': 'But as long as moisture was greater\nthan 20, we were, as you notice,', 'start': 287.85, 'duration': 4.97},
-            {'text': 'continuing to loop, continuing\nto loop as we went through.', 'start': 292.82, 'duration': 3.45},
-            {'text': "Now let's just try this\nagain one more time.", 'start': 296.27, 'duration': 2.97},
-            {'text': "And we'll see that seem to take a little\nbit more, a little bit more time here.", 'start': 299.24, 'duration': 4.73},
-            {'text': "I'm going to try this again.", 'start': 303.97, 'duration': 1.97},
-            {'text': 'That seemed to take only three days.', 'start': 305.94, 'duration': 2.86},
-            {'text': 'So really, soil moisture\ncontent can vary based', 'start': 308.8, 'duration': 3.29},
-            {'text': 'on the weather, the sun, et cetera.', 'start': 312.09, 'duration': 2.38},
-            {'text': 'And it might really be\nsomewhat random how dry or wet', 'start': 314.47, 'duration': 3.65},
-            {'text': 'my soil becomes over time.', 'start': 318.12, 'duration': 2.94},
-            {'text': 'Now here, the magic of the while\nloop is that no matter when', 'start': 321.06, 'duration': 4.59},
-            {'text': "this happens, whether it's four\ndays in, two days in, five days in,", 'start': 325.65, 'duration': 4.26},
-            {'text': "it's always going to end\nwhen this condition is", 'start': 329.91, 'duration': 3.0},
-            {'text': 'no longer true, in this case.', 'start': 332.91, 'duration': 2.34},
-            {'text': "And to make this point even\nmore clearly, let's go ahead", 'start': 335.25, 'duration': 2.73},
-            {'text': 'and add in a variable called Days.', 'start': 337.98, 'duration': 2.35},
-            {'text': "And we'll say the day I first\nstart watering is days equal to 0.", 'start': 340.33, 'duration': 4.08},
-            {'text': "And then every time I\niterate, I'll add 1 to Days.", 'start': 344.41, 'duration': 4.77},
-            {'text': 'So going from 0 to 1, then 1 to 2.', 'start': 349.18, 'duration': 2.67},
-            {'text': 'Every day, I sample my\nsoil again and again,', 'start': 351.85, 'duration': 2.24},
-            {'text': 'and I could actually make\nit clear what day it is.', 'start': 354.09, 'duration': 3.95},
-            {'text': "I'll say day, days, and day, days here.", 'start': 358.04, 'duration': 4.48},
-            {'text': 'And now, If I run my program again,\nand make this just a little bit bigger', 'start': 362.52, 'duration': 4.84},
-            {'text': 'for ourselves here, I should\nhopefully see that this time,', 'start': 367.36, 'duration': 4.02},
-            {'text': 'it took five days indexing from 0.', 'start': 371.38, 'duration': 3.54},
-            {'text': 'This time, it took six\ndays indexing from 0.', 'start': 374.92, 'duration': 3.81},
-            {'text': 'And this time, it only took three days.', 'start': 378.73, 'duration': 3.01},
-            {'text': 'So again, while loop,\nthe perfect choice when', 'start': 381.74, 'duration': 2.75},
-            {'text': 'you want to keep looping\nwhile some condition is true,', 'start': 384.49, 'duration': 3.45},
-            {'text': "but you're not exactly\nsure how long you're", 'start': 387.94, 'duration': 2.16},
-            {'text': 'going to loop at the end of the day.', 'start': 390.1, 'duration': 1.92},
-            {'text': 'Good for things like randomness,\ngood for things like this,', 'start': 392.02, 'duration': 2.98},
-            {'text': "where you have a plant,\nyou're not sure when to water.", 'start': 395.0, 'duration': 2.57},
-            {'text': 'This was our short on while loops.', 'start': 397.57, 'duration': 1.99},
-            {'text': "We'll see you next time.", 'start': 399.56, 'duration': 2.56}
-        ]
-
+        segments = self._get_transcript(video_url)
         if time:
             start_time = time - TIME_RANGE
             end_time = time + TIME_RANGE
-            hardcoded_transcript = [seg for seg in hardcoded_transcript if start_time <= seg["start"] + seg["duration"] <= end_time]
-
-        combined_text = "\n".join([seg["text"] for seg in hardcoded_transcript])
+            segments = [seg for seg in segments if start_time <= seg["start"] + seg["duration"] <= end_time]
+        combined_text = "\n".join([seg["text"] for seg in segments])
         return combined_text
+    
+
+    def _get_transcript(self, video_url: str):
+        video_id = str(video_url.split("=")[-1])
+        available_languages = YouTubeTranscriptApi.list_transcripts(video_id)
+        auto_generated_transcript = next((lang for lang in available_languages if lang.is_generated), None)
+        if auto_generated_transcript is None:
+            raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "No transcript for this video")
+        
+        transcript = YouTubeTranscriptApi.get_transcript(video_id, languages=[auto_generated_transcript.language_code])
+        return transcript
