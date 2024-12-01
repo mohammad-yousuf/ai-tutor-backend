@@ -1,5 +1,5 @@
 import asyncio
-
+import os
 from app.ai.services import LLMService
 from app.course.models import LectureResponse, LessonType
 from app.course.schema import Lesson
@@ -68,28 +68,38 @@ Schema:
 """
 
 
-async def generate_default_slides_lecture(session):
-    FILE_PATH = "./test.pdf"
-    with open(FILE_PATH, "rb") as file:
-        file_content = file.read()
-        settings = get_settings().llm
-        images = convert_pdf_to_images(file_content)
-        lecture = LLMService(settings).predict_json_schema_with_images(PROMPT, LectureResponse, images)
+async def generate_default_slides_lectures(session):
+    folder_path = "./js-course"
+    settings = get_settings().llm
 
-    lesson = await Lesson.create(
-        session,
-        type=LessonType.POWERPOINT.value,
-        url="",
-        assistant_id="asst_lZQO7zLfXMGUipy8OgzSneB6",
-        slides=lecture.slides,
-    )
-    print(lesson)
+    for file_name in os.listdir(folder_path):
+        if file_name.endswith(".pdf"):
+            file_path = os.path.join(folder_path, file_name)
+            print(f"Processing {file_name}...")
+
+            with open(file_path, "rb") as file:
+                file_content = file.read()
+                images = convert_pdf_to_images(file_content)  # Assuming this function converts PDF pages to images
+                lecture = LLMService(settings).predict_json_schema_with_images(
+                    PROMPT,
+                    LectureResponse,
+                    images,
+                )
+
+            lesson = await Lesson.create(
+                session,
+                type=LessonType.POWERPOINT.value,
+                url="",
+                assistant_id="asst_lZQO7zLfXMGUipy8OgzSneB6",
+                slides=lecture.slides,
+            )
+            print(f"Created lesson for {file_name} with ID {lesson.id}")
 
 
 async def main():
     async for session in get_session():
         await generate_default_youtube_lectures(session)
-        await generate_default_slides_lecture(session)
+        await generate_default_slides_lectures(session)
 
 
 if __name__ == "__main__":
